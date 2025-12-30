@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CT Audio Guide</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif; margin: 18px; line-height: 1.6; background:#fafafa; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .sub { margin: 0 0 14px; color: #555; font-size: 14px; }
+  .panel { border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select { font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; }
+  button {
+    font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid #ccc;
+    background: #f7f7f7; cursor: pointer;
+  }
+  button.primary { background: #111; color: #fff; border-color: #111; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .label { font-size: 12px; color: #666; margin: 10px 0 6px; }
+  .jp { font-size: 18px; }
+  .en { font-size: 16px; color: #333; white-space: pre-wrap; }
+  .footer-audio { position: sticky; bottom: 0; background: rgba(255,255,255,0.95); border-top: 1px solid #eee; padding: 10px 0 4px; }
+  audio { width: 100%; }
+</style>
+</head>
+<body>
+
+<h1>CT 検査案内（Audio Guide）</h1>
+<p class="sub">ニトロペン版と同じ仕様：ステップ選択／前・次／再生・一時停止・もう一度／下部オーディオバー（同時再生なし）</p>
+
+<div class="panel">
+  <div class="row">
+    <select id="stepSelect" aria-label="Step selector"></select>
+    <button id="prevBtn">← 前</button>
+    <button id="nextBtn">次 →</button>
+  </div>
+
+  <div style="height:10px"></div>
+
+  <div class="row">
+    <button class="primary" id="playBtn">再生 / Play</button>
+    <button id="pauseBtn">一時停止 / Pause</button>
+    <button id="replayBtn">もう一度 / Replay</button>
+  </div>
+
+  <div class="label">日本語（内容）</div>
+  <div class="jp" id="jpText"></div>
+
+  <div class="label">English (Script)</div>
+  <div class="en" id="enText"></div>
+</div>
+
+<div class="footer-audio">
+  <audio id="player" controls preload="none"></audio>
+</div>
+
+<script>
+  const steps = [
+    {file:"audio/01.caf", jp:"まず血圧を測り、その後胸に心電図の電極を付けます。", en:"ÜFirst, I’ll check your blood pressure, then I’ll put on the ECG on your chest."},
+    {file:"audio/02.caf", jp:"血圧を測ります。", en:"ÜI’ll take your blood pressure."},
+    {file:"audio/03.caf", jp:"左腕を横に伸ばしてください。", en:"ÜPlease extend your left arm to the side."},
+    {file:"audio/04.caf", jp:"右腕を横に伸ばしてください。", en:"ÜPlease extend your right arm to the side."},
+    {file:"audio/05.caf", jp:"胸に心電図（ECG）を付けます。", en:"ÜI’ll put the ECG on your chest."},
+    {file:"audio/06.caf", jp:"女性スタッフが胸に心電図を付けます。", en:"ÜA female staff member will put the ECG on your chest."},
+    {file:"audio/07.caf", jp:"検査中、息止めをお願いすることがあります。", en:"ÜYou will be asked to hold your breath several times during the scan, each time for about 10 seconds."},
+    {file:"audio/08.caf", jp:"息止めが終わったら、すぐに呼吸して大丈夫です。", en:"ÜAfter you hold your breath, please try not to move your body."},
+    {file:"audio/09.caf", jp:"体が動くと画像がぶれるので、動かないでください。", en:"ÜIf you move your body during the scan, we may not be able to get clear images of your heart."},
+    {file:"audio/10.caf", jp:"一緒に練習してみましょう。", en:"ÜLet’s try it together now."},
+    {file:"audio/11.caf", jp:"大きく息を吸って、止めてください。", en:"ÜTake a deep breath and hold it."},
+    {file:"audio/12.caf", jp:"楽にしてください。", en:"ÜYou can relax now."},
+    {file:"audio/13.caf", jp:"今のように息止めをしてください。", en:"ÜAs you did just now, please hold your breath the same 
+way during the actual scan."},
+    {file:"audio/14.caf", jp:"息止めのタイミングが少し遅いので、次はもう少し早めに止めましょう。", en:"ÜYou’re holding your breath just a little late. If possible, please try to take a deep breath and hold it a little earlier."},
+    {file:"audio/15.caf", jp:"合図が聞こえたら、息を吸って止めてください。", en:"ÜWhen you hear the instruction, please take a deep breath and hold it right away. If you wait until the end, it may be too late for the scan."},
+    {file:"audio/16.caf", jp:"両腕を頭の上に上げてください。", en:"ÜPlease raise your arms above your head."},
+    {file:"audio/17.caf", jp:"胸とお腹にクッションを置きます。", en:"ÜI’ll put cushions on your chest and stomach to help you stay still and fasten them with belts behind your back."},
+    {file:"audio/18.caf", jp:"大きく息を吸って、吐いて、止めてください。", en:"ÜTake a deep breath, breathe out, and hold it."},
+    {file:"audio/19.caf", jp:"楽にしてください。", en:"ÜYou can relax."},
+    {file:"audio/20.caf", jp:"きつくないですか？", en:"ÜIs it too tight for you?"},
+    {file:"audio/21.caf", jp:"安全のため、ベルトを付けます。", en:"ÜI’ll put the belt around you for your safety."},
+    {file:"audio/22.caf", jp:"まず造影剤なしで撮影します。", en:"ÜFirst, we’ll take some images without a contrast dye."},
+    {file:"audio/23.caf", jp:"ベッドが動きます。体を動かさないでください。", en:"ÜThe bed will move now, please stay still."},
+    {file:"audio/24.caf", jp:"では検査を開始します。", en:"ÜNow, we’ll start the test."},
+    {file:"audio/25.caf", jp:"点滴側の肘は、できるだけまっすぐにしてください。", en:"Please try to keep the elbow straight on the side with the IV."}
+  ];
+
+  const sel = document.getElementById("stepSelect");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const playBtn = document.getElementById("playBtn");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const replayBtn = document.getElementById("replayBtn");
+  const jpText = document.getElementById("jpText");
+  const enText = document.getElementById("enText");
+  const player = document.getElementById("player");
+
+  let idx = 0;
+
+  function buildSelect() {
+    steps.forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `Step ${String(i+1).padStart(2,'0')}`;
+      sel.appendChild(opt);
+    });
+  }
+
+  function setStep(i, autoPlay=false) {
+    idx = Math.max(0, Math.min(steps.length-1, i));
+    sel.value = idx;
+    jpText.textContent = steps[idx].jp || "";
+    enText.textContent = steps[idx].en || "";
+    // Stop current audio and load new
+    player.pause();
+    player.currentTime = 0;
+    player.src = steps[idx].file;
+    prevBtn.disabled = (idx === 0);
+    nextBtn.disabled = (idx === steps.length-1);
+    if (autoPlay) {
+      // iOS requires user gesture; this is called from button/selector events.
+      player.play().catch(()=>{});
+    }
+  }
+
+  buildSelect();
+  setStep(0, false);
+
+  sel.addEventListener("change", (e) => {
+    setStep(parseInt(e.target.value, 10), false);
+  });
+
+  prevBtn.addEventListener("click", () => setStep(idx-1, false));
+  nextBtn.addEventListener("click", () => setStep(idx+1, false));
+
+  playBtn.addEventListener("click", () => {
+    if (!player.src) player.src = steps[idx].file;
+    player.play().catch(()=>{});
+  });
+
+  pauseBtn.addEventListener("click", () => player.pause());
+
+  replayBtn.addEventListener("click", () => {
+    player.pause();
+    player.currentTime = 0;
+    player.play().catch(()=>{});
+  });
+</script>
+
+</body>
+</html>
