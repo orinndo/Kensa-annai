@@ -22,53 +22,18 @@
   }
   h1 { margin: 0 0 6px; font-size: 26px; }
   .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-  .panel {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-    background: #fff;
-  }
-  .badge {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: #f3f4f6;
-    color: #444;
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-  select {
-    width: 100%;
-    font-size: 18px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--btnline);
-    background: #fff;
-  }
-  .row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 10px;
-  }
-  button {
-    font-size: 16px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--btnline);
-    background: var(--btn);
-    cursor: pointer;
-  }
+  .panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; }
+  .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #f3f4f6; color: #444; font-size: 14px; margin-bottom: 8px; }
+  select { width: 100%; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--btnline); background: #fff; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  button { font-size: 16px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--btnline); background: var(--btn); cursor: pointer; }
   button:disabled { opacity: .5; cursor: not-allowed; }
   .label { font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
   .jp { font-size: 22px; font-weight: 600; }
   .en { font-size: 18px; }
   .btnbar button { min-width: 160px; }
   .status { margin-top: 10px; color: var(--muted); font-size: 14px; }
-  .footer {
-    margin-top: 12px;
-  }
+  .footer { margin-top: 12px; }
   audio { width: 100%; }
   .note { margin-top: 8px; color: var(--muted); font-size: 14px; }
 </style>
@@ -109,33 +74,7 @@ iPhoneでは自動再生できないため、下の再生ボタンを押して�
 </div>
 
 <script>
-  const steps = [
-    {num:1, file:"audio/01.caf", jp:"まず血圧を測り、その後、胸に心電図の電極を付けます。", en:"ÜFirst, I’ll check your blood pressure, then I’ll put on the ECG on your chest."},
-    {num:2, file:"audio/02.caf", jp:"血圧を測ります。", en:"ÜI’ll take your blood pressure."},
-    {num:3, file:"audio/03.caf", jp:"左腕を横に伸ばしてください。", en:"ÜPlease extend your left arm to the side."},
-    {num:4, file:"audio/04.caf", jp:"右腕を横に伸ばしてください。", en:"ÜPlease extend your right arm to the side."},
-    {num:5, file:"audio/05.caf", jp:"胸に心電図（ECG）を付けます。", en:"ÜI’ll put the ECG on your chest."},
-    {num:6, file:"audio/06.caf", jp:"女性スタッフが胸に心電図を付けます。", en:"ÜA female staff member will put the ECG on your chest."},
-    {num:7, file:"audio/07.caf", jp:"検査中、息止めを何回かお願いします。1回につき約10秒です。", en:"ÜYou will be asked to hold your breath several times during the scan, each time for about 10 seconds."},
-    {num:8, file:"audio/08.caf", jp:"息止めが終わったら、すぐに呼吸して大丈夫です。", en:"ÜAfter you hold your breath, please try not to move your body."},
-    {num:9, file:"audio/09.caf", jp:"体が動くと画像がぶれるので、動かないでください。", en:"ÜIf you move your body during the scan, we may not be able to get clear images of your heart."},
-    {num:10, file:"audio/10.caf", jp:"一緒に練習してみましょう。", en:"ÜLet’s try it together now."},
-    {num:11, file:"audio/11.caf", jp:"大きく息を吸って、止めてください。", en:"ÜTake a deep breath and hold it."},
-    {num:12, file:"audio/12.caf", jp:"楽にしてください。", en:"ÜYou can relax now."},
-    {num:13, file:"audio/13.caf", jp:"今のように息止めをしてください。", en:"ÜAs you did just now, please hold your breath the same \nway during the actual scan."},
-    {num:14, file:"audio/14.caf", jp:"息止めのタイミングが少し遅いので、次はもう少し早めに止めましょう。", en:"ÜYou’re holding your breath just a little late. If possible, please try to take a deep breath and hold it a little earlier."},
-    {num:15, file:"audio/15.caf", jp:"合図が聞こえたら、息を吸って止めてください。", en:"ÜWhen you hear the instruction, please take a deep breath and hold it right away. If you wait until the end, it may be too late for the scan."},
-    {num:16, file:"audio/16.caf", jp:"両腕を頭の上に上げてください。", en:"ÜPlease raise your arms above your head."},
-    {num:17, file:"audio/17.caf", jp:"胸とお腹にクッションを置きます。", en:"ÜI’ll put cushions on your chest and stomach to help you stay still and fasten them with belts behind your back."},
-    {num:18, file:"audio/18.caf", jp:"大きく息を吸って、吐いて、止めてください。", en:"ÜTake a deep breath, breathe out, and hold it."},
-    {num:19, file:"audio/19.caf", jp:"楽にしてください。", en:"ÜYou can relax."},
-    {num:20, file:"audio/20.caf", jp:"きつくないですか？", en:"ÜIs it too tight for you?"},
-    {num:21, file:"audio/21.caf", jp:"安全のため、ベルトを付けます。", en:"ÜI’ll put the belt around you for your safety."},
-    {num:22, file:"audio/22.caf", jp:"まず造影剤なしで撮影します。", en:"ÜFirst, we’ll take some images without a contrast dye."},
-    {num:23, file:"audio/23.caf", jp:"ベッドが動きます。体を動かさないでください。", en:"ÜThe bed will move now, please stay still."},
-    {num:24, file:"audio/24.caf", jp:"では検査を開始します。", en:"ÜNow, we’ll start the test."},
-    {num:25, file:"audio/25.caf", jp:"点滴側の肘は、できるだけまっすぐにしてください。", en:"Please try to keep the elbow straight on the side with the IV."}
-  ];
+  const steps = [{"num": 1, "file": "audio/01.caf", "jp": "まず血圧を測り、その後、胸に心電図の電極を付けます。", "en": "First, I’ll check your blood pressure, then I’ll put on the ECG on your chest."}, {"num": 2, "file": "audio/02.caf", "jp": "血圧を測ります。", "en": "I’ll take your blood pressure."}, {"num": 3, "file": "audio/03.caf", "jp": "左腕を横に伸ばしてください。", "en": "Please extend your left arm to the side."}, {"num": 4, "file": "audio/04.caf", "jp": "右腕を横に伸ばしてください。", "en": "Please extend your right arm to the side."}, {"num": 5, "file": "audio/05.caf", "jp": "胸に心電図（ECG）を付けます。", "en": "I’ll put the ECG on your chest."}, {"num": 6, "file": "audio/06.caf", "jp": "女性スタッフが胸に心電図を付けます。", "en": "A female staff member will put the ECG on your chest."}, {"num": 7, "file": "audio/07.caf", "jp": "検査中、息止めを何回かお願いします。1回につき約10秒です。", "en": "You will be asked to hold your breath several times during the scan, each time for about 10 seconds."}, {"num": 8, "file": "audio/08.caf", "jp": "息止めが終わったら、すぐに呼吸して大丈夫です。", "en": "After you hold your breath, please try not to move your  body."}, {"num": 9, "file": "audio/09.caf", "jp": "体が動くと画像がぶれるので、動かないでください。", "en": "If you move your body during the scan, we may not be able to get clear images of your heart."}, {"num": 10, "file": "audio/10.caf", "jp": "一緒に練習してみましょう。", "en": "Let’s try it together now."}, {"num": 11, "file": "audio/11.caf", "jp": "大きく息を吸って、止めてください。", "en": "Take a deep breath and hold it."}, {"num": 12, "file": "audio/12.caf", "jp": "楽にしてください。", "en": "You can relax now."}, {"num": 13, "file": "audio/13.caf", "jp": "今のように息止めをしてください。", "en": "As you did just now, please hold your breath the same  way during the actual scan."}, {"num": 14, "file": "audio/14.caf", "jp": "息止めのタイミングが少し遅いので、次はもう少し早めに止めましょう。", "en": "You’re holding your breath just a little late. If possible, please try to take a deep breath and hold it a little earlier."}, {"num": 15, "file": "audio/15.caf", "jp": "合図が聞こえたら、息を吸って止めてください。", "en": "When you hear the instruction, please take a deep breath and hold it right away. If you wait until the end, it may be too late for the scan."}, {"num": 16, "file": "audio/16.caf", "jp": "両腕を頭の上に上げてください。", "en": "Please raise your arms above your head."}, {"num": 17, "file": "audio/17.caf", "jp": "胸とお腹にクッションを置きます。", "en": "I’ll put cushions on your chest and stomach to help you stay still and fasten them with belts behind your back."}, {"num": 18, "file": "audio/18.caf", "jp": "大きく息を吸って、吐いて、止めてください。", "en": "Take a deep breath, breathe out, and hold it."}, {"num": 19, "file": "audio/19.caf", "jp": "楽にしてください。", "en": "You can relax."}, {"num": 20, "file": "audio/20.caf", "jp": "きつくないですか？", "en": "Is it too tight for you?"}, {"num": 21, "file": "audio/21.caf", "jp": "安全のため、ベルトを付けます。", "en": "I’ll put the belt around you for your safety."}, {"num": 22, "file": "audio/22.caf", "jp": "まず造影剤なしで撮影します。", "en": "First, we’ll take some images without a contrast dye."}, {"num": 23, "file": "audio/23.caf", "jp": "ベッドが動きます。体を動かさないでください。", "en": "The bed will move now, please stay still."}, {"num": 24, "file": "audio/24.caf", "jp": "では検査を開始します。", "en": "Now, we’ll start the test."}, {"num": 25, "file": "audio/25.caf", "jp": "点滴側の肘は、できるだけまっすぐにしてください。", "en": "Please try to keep the elbow straight on the side with the IV."}];
 
   const sel = document.getElementById("stepSelect");
   const prevBtn = document.getElementById("prevBtn");
@@ -151,6 +90,7 @@ iPhoneでは自動再生できないため、下の再生ボタンを押して�
   let idx = 0;
 
   function buildSelect() {
+    sel.innerHTML = "";
     steps.forEach((s, i) => {
       const opt = document.createElement("option");
       opt.value = i;
@@ -180,9 +120,7 @@ iPhoneでは自動再生できないため、下の再生ボタンを押して�
   buildSelect();
   loadStep(0);
 
-  sel.addEventListener("change", (e) => {
-    loadStep(parseInt(e.target.value, 10));
-  });
+  sel.addEventListener("change", (e) => loadStep(parseInt(e.target.value, 10)));
   prevBtn.addEventListener("click", () => loadStep(idx - 1));
   nextBtn.addEventListener("click", () => loadStep(idx + 1));
 
